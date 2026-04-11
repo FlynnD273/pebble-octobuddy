@@ -86,7 +86,8 @@ static void draw_head(GContext *ctx) {
       ctx, PBL_IF_COLOR_ELSE(GColorLavenderIndigo, GColorBlack));
   GPoint pos = F2GPoint(particles[P_HEAD].pos, bounds);
   graphics_fill_circle(ctx, pos, 32);
-  graphics_fill_rect(ctx, GRect(pos.x - 32, pos.y, 64, 32), 0, 0);
+  graphics_fill_rect(ctx, GRect(pos.x - 32, pos.y, 64, 32), 10,
+                     GCornerBottomLeft | GCornerBottomRight);
   graphics_context_set_stroke_color(ctx, GColorWhite);
   graphics_context_set_stroke_width(ctx, 6);
   graphics_draw_line(ctx, GPoint(pos.x - 10, pos.y - 12),
