@@ -2,6 +2,8 @@
 
 #define FPS 30
 
+// #define DEMO
+
 static Window *s_window;
 static Layer *s_layer;
 static GRect bounds;
@@ -127,7 +129,12 @@ static void new_frame(void *data) {
 }
 
 static void accel_data_handler(AccelData *data, uint32_t num_samples) {
+#ifdef DEMO
+  gravity =
+      FPoint(sin_lookup(DEG_TO_TRIGANGLE(frame * 6)) * 16 / TRIG_MAX_RATIO, 64);
+#else
   gravity = FPoint(data->x / 4, -data->y / 4);
+#endif
 }
 
 static void prv_window_load(Window *window) {
